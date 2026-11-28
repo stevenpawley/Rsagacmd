@@ -37,7 +37,7 @@ saga_env <-
       saga_bin <- search_saga()
     }
 
-    if (nchar(Sys.which(names = saga_bin)) == 0) {
+    if (length(saga_bin) != 1 || nchar(Sys.which(names = saga_bin)) == 0) {
       rlang::abort("The supplied path to the saga_cmd binary is not correct")
     }
 

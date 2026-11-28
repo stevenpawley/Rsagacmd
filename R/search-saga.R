@@ -89,15 +89,35 @@ search_saga <- function() {
         "calling saga_gis() to use an older version"
       ))
 
-      saga_vers <- list()
-
-      for (saga_inst in saga_cmd) {
-        saga_vers <- append(saga_vers, saga_version(saga_inst))
-      }
-
-      saga_cmd <- saga_cmd[which(saga_vers == max(saga_vers))]
+      saga_cmd <- newest_saga_cmd(saga_cmd)
     }
 
     return(saga_cmd)
   }
+}
+
+
+#' Select the newest SAGA-GIS installation from multiple saga_cmd paths
+#'
+#' @param saga_cmd character vector of paths to saga_cmd executables.
+#'
+#' @return character, a single path to the newest installed SAGA-GIS version.
+#'
+#' @keywords internal
+newest_saga_cmd <- function(saga_cmd) {
+  saga_vers <- lapply(saga_cmd, function(inst) {
+    vers <- tryCatch(saga_version(inst), error = function(e) NULL)
+
+    # treat installations with an undeterminable version as the oldest
+    if (is.null(vers) || length(vers) != 1 || is.na(vers)) {
+      as.numeric_version("0.0.0")
+    } else {
+      vers
+    }
+  })
+
+  # combine with c() to keep the numeric_version class, then pick the first
+  # maximum so that the result is always a single path
+  saga_vers <- do.call(c, saga_vers)
+  saga_cmd[which(saga_vers == max(saga_vers))[1]]
 }

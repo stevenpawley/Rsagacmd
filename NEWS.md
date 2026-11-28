@@ -10,3 +10,7 @@ status 1, and including termination by a signal) as an error, and the error
 message reports the exit status, library and tool.
 * `saga_execute()` now raises a warning when an argument name does not match any
 of the SAGA-GIS tool's parameters (e.g. a typo), instead of silently ignoring it.
+* Fixed `search_saga()` failing when multiple SAGA-GIS installations are found:
+the newest version is now selected correctly and a single path is always
+returned. `saga_gis()` also raises a clear error if a vector of `saga_bin` paths
+is supplied instead of a single path.
