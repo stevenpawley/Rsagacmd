@@ -61,6 +61,15 @@ saga_execute <-
     for (arg_name in names(args)) {
       if (arg_name %in% names(params)) {
         params[[arg_name]]$value <- args[[arg_name]]
+      } else if (!startsWith(arg_name, ".")) {
+        # warn about unrecognized arguments (e.g. typos) instead of silently
+        # dropping them; dot-prefixed arguments are internal controls
+        rlang::warn(
+          paste0(
+            "Argument '", arg_name, "' is not a parameter of the SAGA-GIS ",
+            "tool (library = ", lib, ", tool = ", tool, ") and will be ignored"
+          )
+        )
       }
     }
 
