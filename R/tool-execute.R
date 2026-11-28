@@ -120,11 +120,27 @@ saga_execute <-
     # execute system call
     msg <- run_cmd(saga_cmd, saga_config, lib, tool_cmd, cmd_args, verbose)
 
-    if (msg$status == 1) {
+    # any non-zero exit status is a failure, not just status == 1; a status of
+    # NA indicates the process was terminated by a signal
+    if (is.na(msg$status) || msg$status != 0) {
       if (verbose) {
         message(msg$stdout)
       }
-      rlang::abort(msg$stderr)
+
+      error_msg <- msg$stderr
+      if (is.null(error_msg) || !nzchar(error_msg)) {
+        error_msg <- msg$stdout
+      }
+
+      rlang::abort(
+        paste0(
+          "saga_cmd failed with exit status ", msg$status,
+          " (library = ", lib, ", tool = ", tool, ")",
+          if (!is.null(error_msg) && nzchar(error_msg)) {
+            paste0(":\n", error_msg)
+          }
+        )
+      )
     }
 
     # load SAGA results as list of R objects
