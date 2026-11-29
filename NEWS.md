@@ -1,6 +1,13 @@
-# Rsagacmd 0.4.5
+# Rsagacmd 0.5.0
 
 * Added a `NEWS.md` file to track changes to the package.
+* `saga_gis()` now caches the parsed SAGA-GIS tool documentation in the
+per-user cache directory (`tools::R_user_dir("Rsagacmd", "cache")`, override
+with the `RSAGACMD_CACHE_DIR` environment variable) so that repeated calls are
+much faster. Controlled by the new `use_cache` and `refresh` arguments, and the
+cache can be deleted with the new `saga_clear_cache()` function. During
+`R CMD check` the cache location is redirected to a temporary directory, so no
+files are left on CRAN servers.
 * Updated the SAGA search path on Windows to look in the new "C:/Program Files/SAGA" 
 default installation directory
 * Updated GitHub action workflows to replace deprecated `actions/checkout@v2`

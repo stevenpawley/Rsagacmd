@@ -8,7 +8,9 @@ saga_env(
   saga_bin = NULL,
   opt_lib = NULL,
   raster_backend = "terra",
-  vector_backend = "sf"
+  vector_backend = "sf",
+  use_cache = TRUE,
+  refresh = FALSE
 )
 }
 \arguments{
@@ -27,6 +29,13 @@ supported. The default is "terra".}
 \item{vector_backend}{A character to specify the library to use for handling
 vector data. Currently, either "sf", "SpatVector" or "SpatVectorProxy" is
 supported. The default is "sf".}
+
+\item{use_cache}{Logical, whether to cache the parsed SAGA-GIS tool
+documentation in the per-user cache directory so that subsequent calls to
+`saga_gis()` are faster. Default = TRUE.}
+
+\item{refresh}{Logical, whether to ignore and overwrite any existing cached
+documentation. Default = FALSE.}
 }
 \value{
 A saga environment S3 object containing paths, settings and a nested
