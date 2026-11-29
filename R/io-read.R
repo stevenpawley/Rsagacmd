@@ -180,6 +180,7 @@ read_output <- function(output, raster_backend, vector_backend, .intern,
     object <- tryCatch(expr = {
       switch(output$feature,
         "Shape" = read_shapes(output, vector_backend),
+        "TIN" = read_shapes(output, vector_backend),
         "Table" = read_table(output),
         "Grid" = read_grid(output, raster_backend),
         "Raster" = read_grid(output, raster_backend),

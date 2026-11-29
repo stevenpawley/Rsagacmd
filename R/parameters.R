@@ -214,6 +214,14 @@ parameter <-
       param$feature <- "Table list"
     }
 
+    if (stringr::str_detect(param$type, "tin")) {
+      param$feature <- "TIN"
+    }
+
+    if (stringr::str_detect(param$type, "tin list")) {
+      param$feature <- "TIN list"
+    }
+
     if (stringr::str_detect(param$type, "file path")) {
       param$feature <- "File path"
     }
@@ -341,7 +349,8 @@ update_parameters_tempfiles <- function(params, temp_path, raster_format,
   parameter_outputs <- names(parameter_outputs)
 
   grid_features <- c("Grid", "Raster")
-  shape_features <- c("Shape")
+  # TINs are stored by SAGA as 3D vector files, so they use the vector format
+  shape_features <- c("Shape", "TIN")
   table_features <- "Table"
   cannot_handle_features <- c("Grid list", "Shapes list")
 
@@ -359,7 +368,7 @@ update_parameters_tempfiles <- function(params, temp_path, raster_format,
           tmpdir = temp_path,
           fileext = vector_format
         )
-      } else if (params[[n]]$feature == table_features) {
+      } else if (params[[n]]$feature %in% table_features) {
         params[[n]]$files <- tempfile(tmpdir = temp_path, fileext = ".csv")
       } else {
         rlang::abort(

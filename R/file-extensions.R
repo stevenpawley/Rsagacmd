@@ -24,6 +24,11 @@ quote_file_ext <- function(x) {
 #' @return NULL
 #' @keywords internal
 check_output_format <- function(x, raster_format, vector_format) {
+  # parameters with an unrecognized type (feature = NA) cannot be checked
+  if (is.na(x$feature)) {
+    return(invisible(NULL))
+  }
+
   if (x$feature == "Grid") {
     ext <- get_file_ext(x$files)
 
@@ -53,7 +58,7 @@ check_output_format <- function(x, raster_format, vector_format) {
       )
       rlang::abort(msg)
     }
-  } else if (x$feature == "Shape") {
+  } else if (x$feature %in% c("Shape", "TIN")) {
     ext <- get_file_ext(x$files)
 
     if (ext != vector_format) {

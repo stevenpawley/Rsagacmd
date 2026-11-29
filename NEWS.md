@@ -1,5 +1,11 @@
 # Rsagacmd 0.5.0
 
+* Added support for TIN (Triangulated Irregular Network) data. TIN parameters
+  are now recognized (feature `"TIN"`), automatic temporary TIN outputs use
+  the vector format extension, and TIN outputs are read back as `sf` objects
+  (SAGA stores TINs as 3D vector files, e.g. shapefile/GeoPackage). The
+  `tin_viewer` library remains excluded.
+
 * Tool arguments are now validated against the parameter constraints parsed
   from the SAGA-GIS documentation (numeric range, integer, choice and boolean
   checks) before `saga_cmd` is executed, aborting with a clear error naming the

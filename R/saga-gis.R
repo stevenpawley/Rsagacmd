@@ -239,6 +239,8 @@ build_saga_libraries <- function(saga_bin, saga_vers, opt_lib = NULL) {
       "tin_viewer"
     )
 
+    # note: tin_tools is intentionally NOT excluded -- SAGA stores TINs as
+    # 3D vector files (shapefile/GeoPackage), which are handled like shapes
     libraries <- libraries[!names(libraries) %in% invalid_libs]
 
     return(libraries)
