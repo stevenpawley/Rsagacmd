@@ -33,7 +33,6 @@ Description: Provides an R scripting interface to the open-source 'SAGA-GIS'
 License: GPL-3
 Encoding: UTF-8
 SystemRequirements: SAGA-GIS (>= 2.3.1)
-RoxygenNote: 7.3.2
 Depends:
     R (>= 2.10)
 Imports:
@@ -57,3 +56,4 @@ Suggests:
 Config/testthat/edition: 3
 URL: https://stevenpawley.github.io/Rsagacmd/
 BugReports: https://github.com/stevenpawley/Rsagacmd/issues
+Config/roxygen2/version: 8.1.1

@@ -99,7 +99,7 @@ documentation in the per-user cache directory
 environment variable if set) so that repeated calls to `saga_gis()` are
 faster. During `R CMD check` this location is redirected to a temporary
 directory that is removed afterwards, so no files are left on CRAN
-servers. The cache can be deleted with \code{\link[=saga_clear_cache]{saga_clear_cache()}}. Default =
+servers. The cache can be deleted with [saga_clear_cache()]. Default =
 TRUE.}
 
 \item{refresh}{Logical, whether to ignore and overwrite any existing cached

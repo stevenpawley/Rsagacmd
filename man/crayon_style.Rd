@@ -9,7 +9,7 @@ crayon_style(x, ...)
 \arguments{
 \item{x}{character, the text to style.}
 
-\item{...}{character, crayon style names such as \code{"bold"} or \code{"red"}.}
+\item{...}{character, crayon style names such as `"bold"` or `"red"`.}
 }
 \value{
 character, the styled or plain text.
@@ -17,7 +17,7 @@ character, the styled or plain text.
 \description{
 crayon is in Suggests, so this falls back to the unstyled text when crayon
 is not installed or when color output is not supported (e.g. during
-\code{R CMD check}, where output is not a terminal), keeping messages clean on
+`R CMD check`, where output is not a terminal), keeping messages clean on
 CRAN.
 }
 \keyword{internal}

@@ -10,11 +10,11 @@ saga_clear_cache()
 Nothing is returned.
 }
 \description{
-\code{saga_gis()} caches the parsed SAGA-GIS tool libraries to speed up
+`saga_gis()` caches the parsed SAGA-GIS tool libraries to speed up
 subsequent calls. The cache is stored in the per-user cache directory
-(\code{tools::R_user_dir("Rsagacmd", "cache")}, or the directory given by the
-\code{RSAGACMD_CACHE_DIR} environment variable if that is set). During
-\code{R CMD check} this location is redirected to a temporary directory that is
+(`tools::R_user_dir("Rsagacmd", "cache")`, or the directory given by the
+`RSAGACMD_CACHE_DIR` environment variable if that is set). During
+`R CMD check` this location is redirected to a temporary directory that is
 removed afterwards, so no files are left on CRAN servers. Use this function
 to delete the cached files from your own computer.
 }

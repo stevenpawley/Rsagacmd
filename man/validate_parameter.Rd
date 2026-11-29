@@ -7,7 +7,7 @@
 validate_parameter(param, arg_name, value)
 }
 \arguments{
-\item{param}{A \code{parameter} object.}
+\item{param}{A `parameter` object.}
 
 \item{arg_name}{character, the argument name used in error messages.}
 
@@ -15,11 +15,11 @@ validate_parameter(param, arg_name, value)
 }
 \value{
 invisible NULL. Aborts with a clear message when the value violates
-a constraint.
+  a constraint.
 }
 \description{
-Uses the \code{minimum}, \code{maximum} and \code{constraints} (available choices)
-attributes parsed by \code{\link[=parameter]{parameter()}}. Only constraints that were parsed
+Uses the `minimum`, `maximum` and `constraints` (available choices)
+attributes parsed by [parameter()]. Only constraints that were parsed
 reliably are enforced, so values are never rejected because of parsing
 differences across SAGA-GIS versions.
 }
