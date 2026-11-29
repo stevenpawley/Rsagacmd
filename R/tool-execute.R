@@ -60,14 +60,19 @@ saga_execute <-
     # update parameters object with argument values
     for (arg_name in names(args)) {
       if (arg_name %in% names(params)) {
+        # fail fast with a clear error if the value violates the parameter's
+        # parsed constraints (range, choices, type) before running saga_cmd
+        validate_parameter(params[[arg_name]], arg_name, args[[arg_name]])
         params[[arg_name]]$value <- args[[arg_name]]
       } else if (!startsWith(arg_name, ".")) {
         # warn about unrecognized arguments (e.g. typos) instead of silently
         # dropping them; dot-prefixed arguments are internal controls
         rlang::warn(
           paste0(
-            "Argument '", arg_name, "' is not a parameter of the SAGA-GIS ",
-            "tool (library = ", lib, ", tool = ", tool, ") and will be ignored"
+            "Argument ",
+            crayon_style(paste0("'", arg_name, "'"), "bold", "yellow"),
+            " is not a parameter of the SAGA-GIS tool (library = ",
+            lib, ", tool = ", tool, ") and will be ignored"
           )
         )
       }
@@ -141,9 +146,18 @@ saga_execute <-
         error_msg <- msg$stdout
       }
 
+      if (!is.null(error_msg) && nzchar(error_msg)) {
+        # SAGA concatenates [Error] blocks without newlines (and uses \r in
+        # progress output); normalize so each message prints on its own line
+        error_msg <- gsub("\r\n?", "\n", error_msg)
+        error_msg <- gsub("\\[Error\\]", "\n[Error]", error_msg)
+        error_msg <- trimws(error_msg)
+      }
+
       rlang::abort(
         paste0(
-          "saga_cmd failed with exit status ", msg$status,
+          "saga_cmd failed with exit status ",
+          crayon_style(msg$status, "bold", "red"),
           " (library = ", lib, ", tool = ", tool, ")",
           if (!is.null(error_msg) && nzchar(error_msg)) {
             paste0(":\n", error_msg)

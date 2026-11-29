@@ -1,5 +1,14 @@
 # Rsagacmd 0.5.0
 
+* Tool arguments are now validated against the parameter constraints parsed
+  from the SAGA-GIS documentation (numeric range, integer, choice and boolean
+  checks) before `saga_cmd` is executed, aborting with a clear error naming the
+  offending argument when a value is invalid.
+* Messages and warnings (unknown arguments, non-zero `saga_cmd` exit status,
+  constraint violations) are now styled with the `crayon` package (added to
+  Suggests) when color output is supported, and remain plain text otherwise
+  (e.g. during `R CMD check`).
+
 * Added a `NEWS.md` file to track changes to the package.
 * `saga_gis()` now caches the parsed SAGA-GIS tool documentation in the
 per-user cache directory (`tools::R_user_dir("Rsagacmd", "cache")`, override
@@ -14,7 +23,8 @@ default installation directory
 with `actions/checkout@v4` and `actions/cache@v2` with `actions/cache@v4`.
 * `saga_execute()` now treats any non-zero exit status from `saga_cmd` (not just
 status 1, and including termination by a signal) as an error, and the error
-message reports the exit status, library and tool.
+message reports the exit status, library and tool. `saga_cmd` error output is
+also split so that each `[Error]` block prints on its own line.
 * `saga_execute()` now raises a warning when an argument name does not match any
 of the SAGA-GIS tool's parameters (e.g. a typo), instead of silently ignoring it.
 * Fixed `search_saga()` failing when multiple SAGA-GIS installations are found:

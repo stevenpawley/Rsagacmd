@@ -93,3 +93,33 @@ tile_geoprocessor <- function(x, grid, nx, ny, overlap = 0, file_path = NULL) {
   
   tiles
 }
+
+
+#' Apply crayon styling to text when crayon is available and color is supported
+#'
+#' crayon is in Suggests, so this falls back to the unstyled text when crayon
+#' is not installed or when color output is not supported (e.g. during
+#' `R CMD check`, where output is not a terminal), keeping messages clean on
+#' CRAN.
+#'
+#' @param x character, the text to style.
+#' @param ... character, crayon style names such as `"bold"` or `"red"`.
+#'
+#' @return character, the styled or plain text.
+#'
+#' @keywords internal
+crayon_style <- function(x, ...) {
+  styles <- c(...)
+
+  if (length(styles) > 0 &&
+      requireNamespace("crayon", quietly = TRUE) &&
+      crayon::has_color()) {
+    # apply styles one at a time (make_style takes a single style)
+    for (s in styles) {
+      x <- crayon::make_style(s)(x)
+    }
+    return(x)
+  }
+
+  x
+}

@@ -89,6 +89,56 @@ test_that("saga_execute aborts when saga_cmd is killed by a signal", {
   )
 })
 
+test_that("saga_cmd stderr error blocks are split onto separate lines", {
+  testthat::skip_on_cran()
+  testthat::skip_on_os("windows")
+
+  # fake saga_cmd that fails with two concatenated [Error] blocks, as real
+  # saga_cmd does (no newline between them)
+  fake_bin <- tempfile()
+  writeLines(
+    c("#!/bin/sh", 'printf "[Error] first[Error] second" >&2', "exit 1"),
+    fake_bin
+  )
+  Sys.chmod(fake_bin, "0755")
+
+  out_file <- tempfile(fileext = ".sgrd")
+
+  params <- list(
+    out = Rsagacmd:::parameter(
+      type = "Output Grid",
+      name = "Output",
+      alias = "out",
+      identifier = "OUT",
+      description = "",
+      constraints = ""
+    )
+  )
+  params$out$value <- out_file
+  params$out$files <- out_file
+
+  senv <- list(
+    libraries = list(lib = list(tool = list(params = params, tool_id = "0"))),
+    saga_cmd = fake_bin,
+    saga_config = NULL,
+    temp_path = tempdir(),
+    raster_backend = "terra",
+    vector_backend = "sf",
+    verbose = FALSE,
+    intern = TRUE,
+    all_outputs = TRUE,
+    raster_format = ".sgrd",
+    vector_format = ".gpkg"
+  )
+
+  err <- tryCatch(
+    saga_execute(lib = "lib", tool = "tool", senv = senv),
+    error = function(e) conditionMessage(e)
+  )
+  testthat::expect_match(err, "exit status")
+  testthat::expect_match(err, "first\n\\[Error\\] second")
+})
+
 test_that("saga_execute warns on unrecognized arguments but not dot-arguments", {
   testthat::skip_on_cran()
   testthat::skip_on_os("windows")

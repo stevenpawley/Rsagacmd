@@ -395,3 +395,96 @@ drop_parameters <- function(params) {
   class(params) <- "parameters"
   params
 }
+
+
+#' Validate a user-supplied argument value against a parameter's constraints
+#'
+#' Uses the `minimum`, `maximum` and `constraints` (available choices)
+#' attributes parsed by [parameter()]. Only constraints that were parsed
+#' reliably are enforced, so values are never rejected because of parsing
+#' differences across SAGA-GIS versions.
+#'
+#' @param param A `parameter` object.
+#' @param arg_name character, the argument name used in error messages.
+#' @param value the user-supplied value for the argument.
+#'
+#' @return invisible NULL. Aborts with a clear message when the value violates
+#'   a constraint.
+#'
+#' @keywords internal
+validate_parameter <- function(param, arg_name, value) {
+  if (length(value) == 0) {
+    return(invisible(NULL))
+  }
+
+  feature <- param$feature
+
+  # parameters whose type was not recognized (feature is NA, e.g. SAGA's
+  # "value range" type) are not validated
+  if (is.na(feature)) {
+    return(invisible(NULL))
+  }
+
+  arg_pretty <- crayon_style(paste0("'", arg_name, "'"), "bold")
+
+  # integer / numeric range checks
+  if (feature %in% c("Integer", "numeric") && is.numeric(value)) {
+    if (feature == "Integer" && any(value != floor(value), na.rm = TRUE)) {
+      rlang::abort(paste0(
+        "Argument ", arg_pretty, " must be a whole number, but got: ",
+        paste(value, collapse = ", ")
+      ))
+    }
+
+    if (!is.na(param$minimum) && any(value < param$minimum, na.rm = TRUE)) {
+      rlang::abort(paste0(
+        "Argument ", arg_pretty, " must be >= ",
+        crayon_style(param$minimum, "bold"),
+        ", but got: ", paste(value, collapse = ", ")
+      ))
+    }
+
+    if (!is.na(param$maximum) && any(value > param$maximum, na.rm = TRUE)) {
+      rlang::abort(paste0(
+        "Argument ", arg_pretty, " must be <= ",
+        crayon_style(param$maximum, "bold"),
+        ", but got: ", paste(value, collapse = ", ")
+      ))
+    }
+  }
+
+  # choice membership (accepts either the index or the choice label)
+  if (feature == "Choice" &&
+      length(param$constraints) > 0 &&
+      !all(is.na(param$constraints))) {
+    choices <- param$constraints
+    indices <- stringr::str_remove_all(
+      stringr::str_extract(choices, "^\\[[0-9]+\\]"),
+      "[\\[\\]]"
+    )
+    labels <- stringr::str_remove(
+      stringr::str_trim(stringr::str_remove(choices, "^\\[[0-9]+\\]")),
+      ";+$"
+    )
+
+    if (!all(as.character(value) %in% c(indices, labels))) {
+      rlang::abort(paste0(
+        "Argument ", arg_pretty, " must be one of: ",
+        crayon_style(paste(choices, collapse = " | "), "cyan"),
+        ", but got: ", paste(value, collapse = ", ")
+      ))
+    }
+  }
+
+  # boolean
+  if (feature == "logical" &&
+      !(is.logical(value) || all(value %in% c(0, 1)))) {
+    rlang::abort(paste0(
+      "Argument ", arg_pretty,
+      " must be a logical (TRUE/FALSE) or 0/1, but got: ",
+      paste(value, collapse = ", ")
+    ))
+  }
+
+  invisible(NULL)
+}
