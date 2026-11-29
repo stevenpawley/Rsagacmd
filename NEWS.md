@@ -17,3 +17,8 @@ is supplied instead of a single path.
 * Fixed `saga_version()` mis-parsing SAGA-GIS versions with a two-digit major
 version (e.g. 10.0.1 was parsed as 0.0.1), and it now raises a clear error when
 the version cannot be determined from the `saga_cmd --version` output.
+* `read_output()` now loads "Shapes list" and "Table list" tool outputs
+(previously these were silently dropped from the results even when output file
+paths were explicitly specified), and `check_output_format()` now reports the
+correct `vector_format` setting and offending file extension for "Shapes list"
+outputs.

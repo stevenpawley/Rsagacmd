@@ -1,6 +1,6 @@
 test_that("saga_execute aborts on any non-zero saga_cmd exit status", {
   testthat::skip_on_cran()
-  testthat::skip_on_windows()
+  testthat::skip_on_os("windows")
 
   # fake saga_cmd executable that exits with status 2; previously only
   # status == 1 was treated as a failure and other statuses fell through
@@ -46,7 +46,7 @@ test_that("saga_execute aborts on any non-zero saga_cmd exit status", {
 
 test_that("saga_execute aborts when saga_cmd is killed by a signal", {
   testthat::skip_on_cran()
-  testthat::skip_on_windows()
+  testthat::skip_on_os("windows")
 
   # fake saga_cmd that kills itself; processx reports this as a non-zero or
   # NA exit status, which must also be treated as a failure
@@ -91,7 +91,7 @@ test_that("saga_execute aborts when saga_cmd is killed by a signal", {
 
 test_that("saga_execute warns on unrecognized arguments but not dot-arguments", {
   testthat::skip_on_cran()
-  testthat::skip_on_windows()
+  testthat::skip_on_os("windows")
 
   # fake saga_cmd that exits successfully
   fake_bin <- tempfile()

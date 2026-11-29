@@ -1,6 +1,6 @@
 test_that("saga_version parses versions with multi-digit components", {
   testthat::skip_on_cran()
-  testthat::skip_on_windows()
+  testthat::skip_on_os("windows")
 
   make_fake <- function(output) {
     f <- tempfile()
@@ -29,7 +29,7 @@ test_that("saga_version parses versions with multi-digit components", {
 
 test_that("saga_version errors clearly when the version cannot be determined", {
   testthat::skip_on_cran()
-  testthat::skip_on_windows()
+  testthat::skip_on_os("windows")
 
   broken <- tempfile()
   writeLines(c("#!/bin/sh", "exit 1"), broken)

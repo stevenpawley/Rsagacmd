@@ -69,11 +69,11 @@ check_output_format <- function(x, raster_format, vector_format) {
   } else if (x$feature == "Shapes list") {
     files <- strsplit(x$files, ";")[[1]]
     ext <- sapply(files, function(f) get_file_ext(f))
-    incorrect_ext <- ext[ext != raster_format]
+    incorrect_ext <- ext[ext != vector_format]
 
     if (any(ext != vector_format)) {
       msg <- paste(
-        "`raster_format` is set to", quote_file_ext(vector_format),
+        "`vector_format` is set to", quote_file_ext(vector_format),
         "but you specified an output with a",
         quote_file_ext(incorrect_ext), "file extension.",
         "This will prevent Rsagacmd from loading the output",

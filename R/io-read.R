@@ -105,6 +105,59 @@ read_grid_list <- function(x, backend) {
 }
 
 
+#' Read a semi-colon separated list of vector data sets that are output by
+#' saga_cmd
+#'
+#' @param x list, a `parameter` object that was created by the `create_tool`
+#'   function for a "Shapes list" output of a SAGA-GIS tool.
+#' @param vector_backend character for vector backend to use.
+#'
+#' @return list, containing multiple `sf` or `SpatVector` objects.
+#'
+#' @keywords internal
+read_shapes_list <- function(x, vector_backend) {
+  x$files <- strsplit(x$files, ";")[[1]]
+
+  object <- lapply(x$files, function(f) {
+    read_shapes(list(files = f), vector_backend)
+  })
+
+  names(object) <- paste(x$alias, seq_along(x$files), sep = "_")
+
+  # unlist if shapes list but just a single output
+  if (length(object) == 1) {
+    object <- object[[1]]
+  }
+
+  object
+}
+
+
+#' Read a semi-colon separated list of tabular data sets that are output by
+#' saga_cmd
+#'
+#' @param x list, a `parameter` object that was created by the `create_tool`
+#'   function for a "Table list" output of a SAGA-GIS tool.
+#'
+#' @return list, containing multiple tibbles.
+#'
+#' @keywords internal
+read_table_list <- function(x) {
+  x$files <- strsplit(x$files, ";")[[1]]
+
+  object <- lapply(x$files, function(f) read_table(list(files = f)))
+
+  names(object) <- paste(x$alias, seq_along(x$files), sep = "_")
+
+  # unlist if table list but just a single output
+  if (length(object) == 1) {
+    object <- object[[1]]
+  }
+
+  object
+}
+
+
 #' Primary function to read data sets (raster, vector, tabular) that are output
 #' by saga_cmd
 #'
@@ -131,6 +184,8 @@ read_output <- function(output, raster_backend, vector_backend, .intern,
         "Grid" = read_grid(output, raster_backend),
         "Raster" = read_grid(output, raster_backend),
         "Grid list" = read_grid_list(output, raster_backend),
+        "Shapes list" = read_shapes_list(output, vector_backend),
+        "Table list" = read_table_list(output),
         "File path" = output$files
       )
     }, error = function(e) {

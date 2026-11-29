@@ -1,6 +1,6 @@
 test_that("newest_saga_cmd picks the newest installation and returns one path", {
   testthat::skip_on_cran()
-  testthat::skip_on_windows()
+  testthat::skip_on_os("windows")
 
   # fake saga_cmd executables that report a version via --version
   make_fake <- function(version) {
