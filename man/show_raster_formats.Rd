@@ -2,18 +2,21 @@
 % Please edit documentation in R/data-formats.R
 \name{show_raster_formats}
 \alias{show_raster_formats}
-\title{List the available raster formats that can be set as defaults for a `saga`
-object.}
+\title{List the available raster output formats}
 \usage{
 show_raster_formats()
 }
 \value{
-tibble
+A tibble with columns `driver` (the format name to supply to
+  `raster_format`) and `extension` (the file extension used).
 }
 \description{
-List the available raster formats that can be set as defaults for a `saga`
-object.
+Shows the raster formats that can be set as the default `raster_format` of
+a `saga` object created by [saga_gis()].
 }
 \examples{
 show_raster_formats()
+}
+\seealso{
+[saga_gis()] and [show_vector_formats()].
 }

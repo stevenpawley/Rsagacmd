@@ -2,21 +2,25 @@
 % Please edit documentation in R/search-tools.R
 \name{search_tools}
 \alias{search_tools}
-\title{Search for a SAGA-GIS tool}
+\title{Search for a SAGA-GIS tool by name}
 \usage{
 search_tools(x, pattern)
 }
 \arguments{
-\item{x}{saga object}
+\item{x}{A `saga` object, as created by [saga_gis()].}
 
-\item{pattern}{character, pattern of text to search for within the tool name}
+\item{pattern}{A character string with a regular expression pattern to
+match against tool names (case-insensitive), e.g. `"terrain"`.}
 }
 \value{
-a tibble containing the libraries, names and parameters of the tools
-  that match the pattern of the search text and their host library
+A tibble with one row per matching tool and columns `library`,
+  `tool`, `author`, `saga_cmd`, `parameters` (a list-column of parameter
+  names) and `description`.
 }
 \description{
-Search for a SAGA-GIS tool
+Searches the tool names within a `saga` object for a text pattern and
+returns the matching tools together with their host library, description,
+author and parameter names.
 }
 \examples{
 \dontrun{
@@ -26,4 +30,8 @@ saga <- saga_gis()
 # search for a tool
 search_tools(x = saga, pattern = "terrain")
 }
+}
+\seealso{
+[saga_gis()] to create the `saga` object, and [tidy()] to list all
+  tools within a library.
 }

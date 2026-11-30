@@ -23,7 +23,7 @@ Description: Provides an R scripting interface to the open-source 'SAGA-GIS'
     automatically passed from R to the 'SAGA-GIS' command line tool for
     geoprocessing operations, and the results are loaded as the appropriate R
     object. Outputs from individual 'SAGA-GIS' tools can also be chained using
-    pipes from the 'magrittr' and 'dplyr' packages to combine complex
+    the base R pipe (`|>`) to combine complex
     geoprocessing operations together in a single statement. 'SAGA-GIS' is
     available under a GPLv2 / LGPLv2 licence from
     <https://sourceforge.net/projects/saga-gis/> including Windows x86/x64
@@ -34,7 +34,7 @@ License: GPL-3
 Encoding: UTF-8
 SystemRequirements: SAGA-GIS (>= 2.3.1)
 Depends:
-    R (>= 2.10)
+    R (>= 4.1)
 Imports:
     generics,
     sf,
@@ -49,10 +49,12 @@ Imports:
     processx,
     rvest
 Suggests:
-    dplyr,
     testthat (>= 3.0.0),
     covr,
-    crayon
+    crayon,
+    knitr,
+    rmarkdown
+VignetteBuilder: knitr
 Config/testthat/edition: 3
 URL: https://stevenpawley.github.io/Rsagacmd/
 BugReports: https://github.com/stevenpawley/Rsagacmd/issues

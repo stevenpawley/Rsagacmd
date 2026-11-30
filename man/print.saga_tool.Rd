@@ -2,19 +2,25 @@
 % Please edit documentation in R/tidy.R
 \name{print.saga_tool}
 \alias{print.saga_tool}
-\title{Generic function to display help and usage information for any SAGA-GIS tool}
+\title{Print help and usage information for a SAGA-GIS tool}
 \usage{
 \method{print}{saga_tool}(x, ...)
 }
 \arguments{
-\item{x}{A `saga_tool` object.}
+\item{x}{A `saga_tool` object, i.e. one tool function within a `saga`
+object, e.g. `saga$ta_morphometry$slope_aspect_curvature`.}
 
-\item{...}{Additional arguments to pass to print. Currently not used.}
+\item{...}{Additional arguments passed to print. Currently not used.}
+}
+\value{
+`x`, invisibly. Called for its side effect of printing to the
+  console.
 }
 \description{
-Displays a tibble containing the name of the tool's parameters, the argument
-name used by Rsagacmd, the identifier used by the SAGA-GIS command line, and
-additional descriptions, default and options/constraints.
+Displays the library and tool name, author and description, followed by a
+tibble of the tool's parameters: the parameter name, the argument name used
+by Rsagacmd, the identifier used by the SAGA-GIS command line, and
+additional descriptions, defaults and options/constraints.
 }
 \examples{
 \dontrun{
@@ -27,4 +33,8 @@ print(saga$ta_morphometry$slope_aspect_curvature)
 # Or simply:
 saga$ta_morphometry$slope_aspect_curvature
 }
+}
+\seealso{
+[tidy.saga_tool()] to get the parameter table as a tibble without
+  printing, and [saga_docs()] to open the tool's online documentation.
 }

@@ -1,16 +1,27 @@
-#' Browse the online documentation for a saga_tool
+#' Open the online documentation for a SAGA-GIS tool
 #'
-#' @param saga_tool a saga_tool object
+#' Constructs the URL of the tool's documentation page on the SAGA-GIS
+#' SourceForge website, matching the installed SAGA-GIS version, and opens it
+#' in the default web browser. In non-interactive sessions the URL is messaged
+#' instead.
 #'
-#' @return NULL
+#' @param saga_tool A `saga_tool` object, i.e. one tool function within a
+#'   `saga` object, e.g. `saga$ta_morphometry$slope_aspect_curvature`.
+#'
+#' @return `NULL`, invisibly. Called for the side effect of opening the
+#'   documentation page in a browser.
+#'
+#' @seealso [print.saga_tool()] to display the tool's parameters in the
+#'   console.
+#'
 #' @export
 #'
 #' @examples
 #' \dontrun{
 #' library(Rsagacmd)
-#' 
+#'
 #' saga <- saga_gis()
-#' 
+#'
 #' saga_docs(saga$ta_morphometry$slope_aspect_curvature)
 #' }
 saga_docs <- function(saga_tool) {

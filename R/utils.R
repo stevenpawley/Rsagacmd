@@ -1,18 +1,25 @@
 #' Calculate the t_slope value based on DEM resolution for MRVBF
 #'
-#' Calculates the t_slope value for the Multiresolution Index of Valley Bottom
-#' Flatness (Gallant and Dowling, 2003) based on input DEM resolution. MRVBF
-#' identified valley bottoms based on classifying slope angle and identifying
-#' low areas by ranking elevation in respect to the surrounding topography
-#' across a range of DEM resolutions. The MRVBF algorithm was developed using a
-#' 25 m DEM, and so if the input DEM has a different resolution then the slope
-#' threshold t_slope needs to be adjusted from its default value of 16 in order
-#' to maintain the relationship between slope and DEM resolution. This function
+#' Calculates the `t_slope` threshold for the Multiresolution Index of Valley
+#' Bottom Flatness (MRVBF; Gallant and Dowling, 2003) based on the input DEM
+#' resolution. MRVBF identifies valley bottoms by classifying slope angle and
+#' ranking elevation with respect to the surrounding topography across a range
+#' of DEM resolutions. The MRVBF algorithm was developed using a 25 m DEM, so
+#' if the input DEM has a different resolution then the slope threshold
+#' `t_slope` needs to be adjusted from its default value of 16 in order to
+#' maintain the relationship between slope and DEM resolution. This function
 #' provides a convenient way to perform that calculation.
 #'
-#' @param res numeric, DEM resolution
+#' @param res Numeric, the DEM resolution (pixel size, in the same units used
+#'   to develop the original algorithm, e.g. metres).
 #'
-#' @return numeric, t_slope value for MRVBF
+#' @return Numeric, the `t_slope` value to use for MRVBF with a DEM of
+#'   resolution `res`.
+#'
+#' @references Gallant, J.C., Dowling, T.I. (2003). A multiresolution index of
+#'   valley bottom flatness for mapping depositional areas. *Journal of
+#'   Hydrology*, 272(1-4), 107-127.
+#'
 #' @export
 #'
 #' @examples
@@ -25,20 +32,29 @@ mrvbf_threshold <- function(res) {
 
 #' Split a raster grid into tiles for tile-based processing
 #'
-#' Split a raster grid into tiles. The tiles are saved as Rsagacmd
-#' temporary files, and are loaded as a list of R objects for further
-#' processing. This is a function to make the the SAGA-GIS
-#' grid_tools / tiling tool more convenient to use.
+#' Splits a raster grid into tiles using the SAGA-GIS `grid_tools` / tiling
+#' tool, wrapped for convenience. The tiles are saved as Rsagacmd temporary
+#' files (unless `file_path` is given) and are loaded as a list of R objects
+#' for further processing.
 #'
-#' @param x A `saga` object.
-#' @param grid A path to a GDAL-supported raster to apply tiling, or a
-#'   SpatRaster.
+#' @param x A `saga` object, as created by [saga_gis()].
+#' @param grid A path to a GDAL-supported raster to apply tiling to, or a
+#'   `SpatRaster`.
 #' @param nx An integer with the number of x-pixels per tile.
 #' @param ny An integer with the number of y-pixels per tile.
-#' @param overlap An integer with the number of overlapping pixels.
-#' @param file_path An optional file file path to store the raster tiles.
+#' @param overlap An integer with the number of overlapping pixels between
+#'   tiles. Default = 0.
+#' @param file_path An optional file path to a directory used to store the
+#'   raster tiles. If not supplied, a temporary directory is used and the
+#'   tiles are registered as Rsagacmd temporary files (see
+#'   [saga_show_tmpfiles()]).
 #'
-#' @return A list of SpatRaster objects representing tiled data.
+#' @return A list of `SpatRaster` objects (or `stars` objects if
+#'   `raster_backend = "stars"` was used in [saga_gis()]) representing the
+#'   tiled data.
+#'
+#' @seealso [saga_gis()] to create the `saga` object.
+#'
 #' @export
 #' @examples
 #' \dontrun{

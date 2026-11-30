@@ -20,6 +20,6 @@ A nested list of libraries, tools and parameters.
 \description{
 Generates the SAGA-GIS help files in a temporary directory and parses all
 libraries, tools and options into a nested list. Intended to be used
-internally by \\code{\\link{saga_env}}.
+internally by [saga_env()].
 }
 \keyword{internal}

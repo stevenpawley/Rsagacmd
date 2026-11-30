@@ -5,7 +5,7 @@
 
 [![CRAN
 status](https://www.r-pkg.org/badges/version/Rsagacmd)](https://cran.r-project.org/package=Rsagacmd)
-\[![Downloads](https://cranlogs.r-pkg.org/badges/grand-total/Rsagacmd)
+[![Downloads](https://cranlogs.r-pkg.org/badges/grand-total/Rsagacmd)](https://cran.r-project.org/package=Rsagacmd)
 [![Codecov test
 coverage](https://codecov.io/gh/stevenpawley/Rsagacmd/branch/master/graph/badge.svg)](https://app.codecov.io/gh/stevenpawley/Rsagacmd?branch=master)
 [![R-CMD-check](https://github.com/stevenpawley/Rsagacmd/workflows/R-CMD-check/badge.svg)](https://github.com/stevenpawley/Rsagacmd/actions)
@@ -18,8 +18,8 @@ stable](https://img.shields.io/badge/lifecycle-stable-brightgreen.svg)](https://
 
 **Rsagacmd** provides an R scripting interface to the open-source
 SAGA-GIS (<https://sourceforge.net/projects/saga-gis/>) software. The
-current version has been tested using SAGA-GIS 2.3.2, 5.0.0 - 9.5.1 on
-Windows (x64), OS X and Linux.
+current version has been tested using SAGA-GIS versions 2.3.1 to 9.8.1
+on Windows (x64), macOS and Linux.
 
 ## Contents
 
@@ -28,11 +28,10 @@ Windows (x64), OS X and Linux.
 - [Usage](#usage)
 - [Passing geospatial and tabular data between R and
   SAGA-GIS](#passing-geospatial-and-tabular-data-between-r-and-saga-gis)
-- [Notes on handing multi-band raster datasets by **Rsagacmd** and
-  SAGA-GIS](#notes-on-handing-multi-band-raster-datasets-by-**Rsagacmd**-and-saga-gis)
+- [Notes on handling multi-band raster datasets by **Rsagacmd** and
+  SAGA-GIS](#notes-on-handling-multi-band-raster-datasets-by-rsagacmd-and-saga-gis)
 - [Combining SAGA-GIS tools with
   pipes](#combining-saga-gis-tools-with-pipes)
-- [Notes](#notes)
 
 ## Description
 
@@ -64,22 +63,13 @@ will also be accessible via **Rsagacmd**.
 install.packages("Rsagacmd")
 ```
 
-In your R session.
-
 #### Development version
 
-First install the `devtools` package:
+Install **Rsagacmd** from GitHub:
 
 ``` r
-install.packages("devtools")
-```
-
-Then install **Rsagacmd** from github:
-
-``` r
-library(devtools)
-
-install_github("stevenpawley/Rsagacmd")
+# install.packages("pak")
+pak::pak("stevenpawley/Rsagacmd")
 ```
 
 ## Usage
@@ -102,13 +92,13 @@ srtm <- read_srtm()
 
 # access the libraries and tools
 saga$ta_morphometry$mass_balance_index(dem = srtm)
-#> class       : SpatRaster 
-#> dimensions  : 400, 400, 1  (nrow, ncol, nlyr)
+#> class       : SpatRaster
+#> size        : 400, 400, 1  (nrow, ncol, nlyr)
 #> resolution  : 100, 100  (x, y)
 #> extent      : 310009.9, 350009.9, 5879989, 5919989  (xmin, xmax, ymin, ymax)
-#> coord. ref. : NAD83(CSRS) / Alberta 10-TM (Forest) (EPSG:3402) 
-#> source      : file1c143c3813f9.sdat 
-#> name        : file1c143c3813f9
+#> coord. ref. : NAD83(CSRS) / Alberta 10-TM (Forest) (EPSG:3402)
+#> source      : filedbcbc19f2487e.sdat
+#> name        : filedbcbc19f2487e
 ```
 
 This facilitates an easier scripting experience by organizing the large
@@ -118,7 +108,7 @@ tool directly except that **Rsagacmd** always uses lowercase arguments).
 Furthermore, because the arguments (called identifiers in SAGA-GIS) for
 many SAGA-GIS tools are not consistently named, the user can also take
 advantage of code autocompletion tools in RStudio, allowing for each
-tools’ inputs, outputs and options to be more easily recognized.
+tool’s inputs, outputs and options to be more easily recognized.
 
 ## Passing geospatial and tabular data between R and SAGA-GIS
 
@@ -144,9 +134,9 @@ results back into the R environment:
   to SAGA-GIS using `saga_gis(raster_backend = "stars")` for example.
 
 - Vector features that result from SAGA-GIS geoprocessing operations are
-  output the format specified by the ‘vector_format’ arguments (default
-  is ESRI Shapefile for SAGA-GIS versions \< 7.0 and GeoPackage for
-  newer versions) and are loaded into the R environment as simple
+  output in the format specified by the `vector_format` argument
+  (default is ESRI Shapefile for SAGA-GIS versions \< 7.0 and GeoPackage
+  for newer versions) and are loaded into the R environment as simple
   features (`sf`) objects. Different vector backends are also supported,
   including ‘sf’, ‘SpatVector’, and ‘SpatVectorProxy’, which can also be
   specified when initiating the link to SAGA-GIS using
@@ -157,7 +147,7 @@ results back into the R environment:
 The results from tools that return multiple outputs are loaded into the
 R environment as a named list of the appropriate R object classes.
 
-## Notes on handing multi-band raster datasets by **Rsagacmd** and SAGA-GIS
+## Notes on handling multi-band raster datasets by **Rsagacmd** and SAGA-GIS
 
 SAGA-GIS does not handle multi-band rasters and native SAGA GIS Binary
 file format (.sgrd) supports only single band data. Therefore when
@@ -166,7 +156,7 @@ should represent single raster bands, specified as either the path to
 the single raster band. Subsetting of raster data is performed
 automatically by **Rsagacmd** in the case of when a single band from a
 `SpatRaster` or `stars` object is passed to a SAGA-GIS tool. This occurs
-in by either passing the filename of the raster to the SAGA-GIS command
+by either passing the filename of the raster to the SAGA-GIS command
 line, or by writing the data to a temporary file.
 
 ## Combining SAGA-GIS tools with pipes
@@ -176,8 +166,8 @@ saved to tempfiles if outputs are not explicitly stated, and then loaded
 as the appropriate R object (e.g., `SpatRaster`, `sf` object, or a
 tibble).
 
-This means that **Rsagacmd** can be used with `%>%` to quickly chain
-together complex geoprocessing operations:
+This means that **Rsagacmd** can be used with the base pipe `|>` to
+quickly chain together complex geoprocessing operations:
 
 ``` r
 # Generate random terrain and save to file
@@ -190,18 +180,18 @@ tri <- saga$ta_morphometry$terrain_ruggedness_index_tri(dem = dem, radius = 3)
 plot(tri)
 ```
 
-<img src="man/figures/README-using-tempfiles-1.png" width="100%" />
+<img src="man/figures/README-using-tempfiles-1.png" alt="" width="100%" />
 
 This example will write the output terrain ruggedness index to a
 temporary file, and will automatically load the result into the R
 environment as a `SpatRaster` object. This was implemented for
 convenience, and so that the user can also create complex workflows that
-require very little code. It is also means that you can combine several
+require very little code. It also means that you can combine several
 processing steps with pipes:
 
 ``` r
 library(sf)
-#> Linking to GEOS 3.12.1, GDAL 3.8.4, PROJ 9.3.1; sf_use_s2() is TRUE
+#> Linking to GEOS 3.14.1, GDAL 3.13.3, PROJ 9.8.1; sf_use_s2() is TRUE
 
 # read project area as a simple features object
 prj_bnd <- st_polygon(list(matrix(
@@ -209,9 +199,9 @@ prj_bnd <- st_polygon(list(matrix(
   nrow = 1
 )))
 
-prj_bnd <- 
-  st_bbox(c(xmin = 320000, xmax = 340000, ymin = 5890000, ymax = 5910000)) %>% 
-  st_set_crs(3402) %>% 
+prj_bnd <-
+  st_bbox(c(xmin = 320000, xmax = 340000, ymin = 5890000, ymax = 5910000)) |>
+  st_set_crs(3402) |>
   st_as_sfc()
 
 prj_bnd <- st_as_sf(data.frame(area = "my area"), prj_bnd)
@@ -219,15 +209,15 @@ prj_bnd <- st_as_sf(data.frame(area = "my area"), prj_bnd)
 dem <- read_srtm()
 
 # clip dem to shape, resample, and calculate land surface parameters
-lsps <- dem %>%
-  saga$shapes_grid$clip_grid_with_rectangle(shapes = prj_bnd) %>%
-  aggregate(fact = 2, fun = "mean") %>%
+lsps <- dem |>
+  saga$shapes_grid$clip_grid_with_rectangle(shapes = prj_bnd) |>
+  aggregate(fact = 2, fun = "mean") |>
   saga$ta_morphometry$slope_aspect_curvature()
 
 plot(lsps$slope)
 ```
 
-<img src="man/figures/README-using-pipes-1.png" width="100%" />
+<img src="man/figures/README-using-pipes-1.png" alt="" width="100%" />
 
 In the above example, three tools are joined together using pipes, and
 only the land surface parameter grids are returned as `SpatRaster`
@@ -240,23 +230,25 @@ files can be cleaned during the session using:
 ``` r
 saga_remove_tmpfiles(h = 0)
 #> Removing Rsagacmd temporary files h=0
-#> C:\Users\steve\AppData\Local\Temp\RtmpGs07YS\file1c143c3813f9.sgrd
-#> C:\Users\steve\AppData\Local\Temp\RtmpGs07YS\file1c143c94811.sgrd
-#> C:\Users\steve\AppData\Local\Temp\RtmpGs07YS\file1c14364d567.gpkg
-#> C:\Users\steve\AppData\Local\Temp\RtmpGs07YS\file1c14169bee4.sgrd
-#> C:\Users\steve\AppData\Local\Temp\RtmpGs07YS\file1c147e007eaf.sdat
-#> C:\Users\steve\AppData\Local\Temp\RtmpGs07YS\file1c145db12890.sgrd
-#> C:\Users\steve\AppData\Local\Temp\RtmpGs07YS\file1c144dff3f7e.sgrd
-#> C:\Users\steve\AppData\Local\Temp\RtmpGs07YS\file1c1429cd41e6.sgrd
-#> C:\Users\steve\AppData\Local\Temp\RtmpGs07YS\file1c147a3a7e53.sgrd
-#> C:\Users\steve\AppData\Local\Temp\RtmpGs07YS\file1c141dfe618a.sgrd
-#> C:\Users\steve\AppData\Local\Temp\RtmpGs07YS\file1c147bf3577d.sgrd
-#> C:\Users\steve\AppData\Local\Temp\RtmpGs07YS\file1c1476ba2ce0.sgrd
-#> C:\Users\steve\AppData\Local\Temp\RtmpGs07YS\file1c1412873e39.sgrd
-#> C:\Users\steve\AppData\Local\Temp\RtmpGs07YS\file1c1466168a4.sgrd
-#> C:\Users\steve\AppData\Local\Temp\RtmpGs07YS\file1c147c5811af.sgrd
-#> C:\Users\steve\AppData\Local\Temp\RtmpGs07YS\file1c1420856e7.sgrd
-#> C:\Users\steve\AppData\Local\Temp\RtmpGs07YS\file1c145cc33b19.sgrd
+#> /tmp/RtmpmuEc0E/filedbcbc19f2487e.sgrd
+#> /tmp/RtmpmuEc0E/filedbcbc705a6271.sgrd
+#> /tmp/RtmpmuEc0E/filedbcbc3c89e751.gpkg
+#> /tmp/RtmpmuEc0E/filedbcbc61b40d02.sgrd
+#> /tmp/RtmpmuEc0E/filedbcbc38c8b1c8.sdat
+#> /tmp/RtmpmuEc0E/filedbcbc3f49ddfb.sgrd
+#> /tmp/RtmpmuEc0E/filedbcbc68117a87.sgrd
+#> /tmp/RtmpmuEc0E/filedbcbc160f5fc5.sgrd
+#> /tmp/RtmpmuEc0E/filedbcbc20617680.sgrd
+#> /tmp/RtmpmuEc0E/filedbcbc5a35473e.sgrd
+#> /tmp/RtmpmuEc0E/filedbcbc3001a843.sgrd
+#> /tmp/RtmpmuEc0E/filedbcbc28a52402.sgrd
+#> /tmp/RtmpmuEc0E/filedbcbc40d92b11.sgrd
+#> /tmp/RtmpmuEc0E/filedbcbc6313d926.sgrd
+#> /tmp/RtmpmuEc0E/filedbcbc6f2e9d27.sgrd
+#> /tmp/RtmpmuEc0E/filedbcbc4f2700b8.sgrd
+#> /tmp/RtmpmuEc0E/filedbcbc22ad25da.sgrd
+#> /tmp/RtmpmuEc0E/filedbcbc26403418.sgrd
+#> /tmp/RtmpmuEc0E/filedbcbc226b021b.sgrd
 ```
 
 where `h` is minimum age (in number of hours) of tempfiles for removal,
