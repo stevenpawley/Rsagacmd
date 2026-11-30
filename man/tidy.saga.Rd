@@ -2,23 +2,21 @@
 % Please edit documentation in R/tidy.R
 \name{tidy.saga}
 \alias{tidy.saga}
-\title{Summarize the libraries that are available within a saga object and
-return these as a tibble.}
+\title{Summarize the libraries within a `saga` object as a tibble}
 \usage{
 \method{tidy}{saga}(x, ...)
 }
 \arguments{
-\item{x}{a `saga` object}
+\item{x}{A `saga` object, as created by [saga_gis()].}
 
-\item{...}{additional arguments. Currently unused.}
+\item{...}{Additional arguments. Currently unused.}
 }
 \value{
-a tibble that describes libraries, their descriptions and number of
-  tools that are available in SAGA-GIS.
+A tibble with one row per SAGA-GIS library and columns `libraries`,
+  `description` and `n_tools` (the number of tools in each library).
 }
 \description{
-Summarize the libraries that are available within a saga object and
-return these as a tibble.
+Summarize the libraries within a `saga` object as a tibble
 }
 \examples{
 \dontrun{
@@ -28,4 +26,8 @@ saga <- saga_gis()
 # tidy the saga object's parameters into a tibble
 tidy(saga)
 }
+}
+\seealso{
+[tidy.saga_library()] and [tidy.saga_tool()] for the other `tidy`
+  methods, and [search_tools()] to search for tools by name.
 }

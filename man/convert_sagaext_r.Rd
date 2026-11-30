@@ -2,20 +2,23 @@
 % Please edit documentation in R/file-extensions.R
 \name{convert_sagaext_r}
 \alias{convert_sagaext_r}
-\title{Ensure that the file extension for the SAGA raster format ends with .sdat for
-reading or writing SAGA grid objects in R.}
+\title{Convert a SAGA grid file extension from .sgrd to .sdat}
 \usage{
 convert_sagaext_r(fp)
 }
 \arguments{
-\item{fp}{file path to raster writing}
+\item{fp}{A character vector of file paths with a '.sgrd' extension.}
 }
 \value{
-a character vector with the corrected file extensions to read SAGA
-  sgrd files back into R.
+A character vector of the same file paths with the extension
+  replaced by '.sdat'.
 }
 \description{
-This is used because the R raster/terra libraries expect to read and write
-SAGA grid formats using the '.sdat' file extension, not '.sgrd'.
+The R raster/terra libraries expect to read and write SAGA grid formats
+using the '.sdat' file extension, whereas SAGA-GIS itself uses '.sgrd'.
+This helper rewrites the extension so that SAGA outputs can be read back
+into R.
 }
-\keyword{internal}
+\examples{
+convert_sagaext_r("my_grid.sgrd")
+}

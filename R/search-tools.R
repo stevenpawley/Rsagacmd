@@ -1,10 +1,20 @@
-#' Search for a SAGA-GIS tool
+#' Search for a SAGA-GIS tool by name
 #'
-#' @param x saga object
-#' @param pattern character, pattern of text to search for within the tool name
+#' Searches the tool names within a `saga` object for a text pattern and
+#' returns the matching tools together with their host library, description,
+#' author and parameter names.
 #'
-#' @return a tibble containing the libraries, names and parameters of the tools
-#'   that match the pattern of the search text and their host library
+#' @param x A `saga` object, as created by [saga_gis()].
+#' @param pattern A character string with a regular expression pattern to
+#'   match against tool names (case-insensitive), e.g. `"terrain"`.
+#'
+#' @return A tibble with one row per matching tool and columns `library`,
+#'   `tool`, `author`, `saga_cmd`, `parameters` (a list-column of parameter
+#'   names) and `description`.
+#'
+#' @seealso [saga_gis()] to create the `saga` object, and [tidy()] to list all
+#'   tools within a library.
+#'
 #' @export
 #' @examples
 #' \dontrun{

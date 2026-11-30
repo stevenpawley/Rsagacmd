@@ -1,9 +1,9 @@
-#' Parses valid SAGA-GIS libraries and tools into a nested list of functions
+#' Create the SAGA-GIS environment used by `saga_gis()`
 #'
-#' Establishes the link to SAGA GIS by generating a SAGA help file and parsing
-#' all libraries, tools and options from the help files into a nested list of
-#' library, module and options, that are contained within an saga environment
-#' object object. Intended to be used internally by \code{\link{saga_gis}}
+#' Establishes the link to SAGA-GIS by generating the SAGA-GIS help files and
+#' parsing all libraries, tools and options into a nested list of library,
+#' module and options, which is contained within a saga environment object.
+#' Intended to be used internally by [saga_gis()].
 #'
 #' @param saga_bin An optional character vector to specify the path to the
 #'   saga_cmd executable. Otherwise the function will perform a search for
@@ -24,7 +24,9 @@
 #'   documentation. Default = FALSE.
 #'
 #' @return A saga environment S3 object containing paths, settings and a nested
-#'   list of libraries tools and options.
+#'   list of libraries, tools and options.
+#'
+#' @keywords internal
 saga_env <-
   function(saga_bin = NULL,
            opt_lib = NULL,
@@ -86,7 +88,7 @@ saga_env <-
 #'
 #' Generates the SAGA-GIS help files in a temporary directory and parses all
 #' libraries, tools and options into a nested list. Intended to be used
-#' internally by \\code{\\link{saga_env}}.
+#' internally by [saga_env()].
 #'
 #' @param saga_bin character, path to the saga_cmd executable.
 #' @param saga_vers A `numeric_version` with the SAGA-GIS version.
@@ -251,7 +253,7 @@ build_saga_libraries <- function(saga_bin, saga_vers, opt_lib = NULL) {
 #'
 #' Creates and edits a saga_cmd configuration file in order to change saga_cmd
 #' settings related to file caching and number of available processor cores.
-#' Intended to be used internally by \code{\link{saga_gis}}
+#' Intended to be used internally by [saga_gis()].
 #'
 #' @param senv A saga environment object. Contains the SAGA-GIS environment and
 #'   settings.
@@ -269,6 +271,8 @@ build_saga_libraries <- function(saga_bin, saga_vers, opt_lib = NULL) {
 #'
 #' @return A character that specifies the path to custom saga_cmd initiation
 #'   file.
+#'
+#' @keywords internal
 saga_configure <-
   function(senv,
            grid_caching = FALSE,
@@ -379,9 +383,14 @@ saga_configure <-
 
 #' Initiate a SAGA-GIS geoprocessor object
 #'
-#' Dynamically generates functions to all valid SAGA-GIS libraries and tools.
-#' These functions are stored within a saga S3 object as a named list of
-#' functions
+#' Dynamically generates R functions for all valid SAGA-GIS libraries and
+#' tools in the installed SAGA-GIS version, and returns them within a `saga`
+#' S3 object as a named list of libraries, each containing its tools as
+#' functions. A tool is then called as, e.g.,
+#' `saga$ta_morphometry$slope_aspect_curvature(dem = my_dem)`.
+#'
+#' If `saga_bin` is not supplied, [search_saga()] is used to automatically
+#' locate the `saga_cmd` executable on your system.
 #'
 #' @param saga_bin The path to saga_cmd executable. If this argument
 #'   is not supplied then an automatic search for the saga_cmd executable will
@@ -401,17 +410,18 @@ saga_configure <-
 #'   The default is "terra".
 #' @param vector_backend A character to specify the library to use for handling
 #'   vector data. Currently, "sf", "SpatVector" or "SpatVectorProxy" is
-#'   supported. The default is "sf", however for large vector datasets, using
-#'   the "SpatVectorProxy" backend from the `terra` package has performance
-#'   advantages because it allows file-based which can reduce repeated
+#'   supported. The default is "sf"; however, for large vector datasets, the
+#'   "SpatVectorProxy" backend from the \pkg{terra} package has performance
+#'   advantages because it is file-based, which reduces repeated
 #'   reading/writing when passing data between R and SAGA-GIS.
 #' @param raster_format A character to specify the default format used to save
 #'   raster data sets that are produced by SAGA-GIS. Available options are one
-#'   of "SAGA", "SAGA Compressed" or "GeoTIFF". The default is "SAGA".
+#'   of "SAGA", "SAGA Compressed" or "GeoTIFF" (see [show_raster_formats()]).
+#'   The default is "SAGA".
 #' @param vector_format A character to specify the default format used for
 #'   vector data sets that are produced by SAGA-GIS, and also used to save
-#'   in-memory objects to be read by SAGA-GIS. Available options are of of "ESRI
-#'   Shapefile", "GeoPackage", or "GeoJSON". The default is "ESRI Shapefile" for
+#'   in-memory objects to be read by SAGA-GIS. Available options are "ESRI
+#'   Shapefile", "GeoPackage", or "GeoJSON" (see [show_vector_formats()]). The default is "ESRI Shapefile" for
 #'   SAGA versions < 7.0 and GeoPackage for more recent versions. Attempting to
 #'   use anything other than "ESRI Shapefile" for SAGA-GIS versions < 7.0 will
 #'   raise an error.
@@ -424,8 +434,8 @@ saga_configure <-
 #'   geoprocessing results as an R object, default = TRUE. For instance, if a
 #'   raster grid is output by SAGA-GIS then this will be loaded as either as
 #'   a `SpatRaster` or `stars` object, depending on the `raster_backend`
-#'   setting that is used. Vector data sets are always loaded as `sf` objects,
-#'   and tabular data sets are loaded as tibbles. The `intern` settings for the
+#'   setting that is used. Vector data sets are loaded according to the
+#'   `vector_backend` setting, and tabular data sets are loaded as tibbles. The `intern` settings for the
 #'   `saga` object can be overridden for individual tools using the `.intern`
 #'   argument.
 #' @param opt_lib A character vector with the names of a subset of SAGA-GIS
@@ -436,8 +446,8 @@ saga_configure <-
 #'   the system `base::tempdir()` is used.
 #' @param verbose Logical to indicate whether to output all messages made during
 #'   SAGA-GIS commands to the R console. Default = FALSE. This argument can be
-#'   overriden by using the `.verbose` argument on each individual SAGA-GIS tool
-#'   function that is generated by `Rsagacmd::saga_gis()`.
+#'   overridden by using the `.verbose` argument on each individual SAGA-GIS
+#'   tool function that is generated by `Rsagacmd::saga_gis()`.
 #' @param use_cache Logical, whether to cache the parsed SAGA-GIS tool
 #'   documentation in the per-user cache directory
 #'   (`tools::R_user_dir("Rsagacmd", "cache")`, or the `RSAGACMD_CACHE_DIR`
@@ -451,6 +461,13 @@ saga_configure <-
 #'
 #' @return A S3 `saga` object containing a nested list of functions for SAGA-GIS
 #'   libraries and tools.
+#'
+#' @seealso [search_saga()] to locate the `saga_cmd` executable,
+#'   [search_tools()] to find tools by name, [tidy()] to summarize a `saga`
+#'   object, library or tool, [saga_docs()] to open a tool's online
+#'   documentation, [saga_clear_cache()] to manage the documentation cache, and
+#'   [saga_show_tmpfiles()] / [saga_remove_tmpfiles()] to manage temporary
+#'   output files.
 #'
 #' @export
 #' @examples

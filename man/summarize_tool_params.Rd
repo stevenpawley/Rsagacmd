@@ -2,20 +2,25 @@
 % Please edit documentation in R/tidy.R
 \name{summarize_tool_params}
 \alias{summarize_tool_params}
-\title{Interval function used to summarize a `saga_tool` into a tibble that
-describes the tools parameters and options}
+\title{Summarize the parameters of a SAGA-GIS tool as a tibble}
 \usage{
 summarize_tool_params(tool_obj)
 }
 \arguments{
-\item{tool_obj}{a nested list which constitutes the internals of a saga_tool
-object}
+\item{tool_obj}{A nested list which constitutes the internals of a
+`saga_tool` object, as returned by [extract_tool()].}
 }
 \value{
-a tibble
+A tibble with one row per parameter and columns `parameter`,
+  `type`, `argument`, `identifier`, `description`, `default` and
+  `available_opts`.
 }
 \description{
-Interval function used to summarize a `saga_tool` into a tibble that
-describes the tools parameters and options
+Converts the internals of a `saga_tool` object (as returned by
+[extract_tool()]) into a tibble describing each parameter: its name, data
+type, the argument name used in R, the identifier used by the `saga_cmd`
+command line, description, default value and available options/constraints.
 }
-\keyword{internal}
+\seealso{
+[extract_tool()], [tidy.saga_tool()], and [print.saga_tool()].
+}

@@ -17,7 +17,7 @@ knitr::opts_chunk$set(
 
 [![CRAN
 status](https://www.r-pkg.org/badges/version/Rsagacmd)](https://cran.r-project.org/package=Rsagacmd)
-[![Downloads](https://cranlogs.r-pkg.org/badges/grand-total/Rsagacmd)
+[![Downloads](https://cranlogs.r-pkg.org/badges/grand-total/Rsagacmd)](https://cran.r-project.org/package=Rsagacmd)
 [![Codecov test coverage](https://codecov.io/gh/stevenpawley/Rsagacmd/branch/master/graph/badge.svg)](https://app.codecov.io/gh/stevenpawley/Rsagacmd?branch=master)
 [![R-CMD-check](https://github.com/stevenpawley/Rsagacmd/workflows/R-CMD-check/badge.svg)](https://github.com/stevenpawley/Rsagacmd/actions)
 [![Lifecycle:
@@ -29,7 +29,7 @@ stable](https://img.shields.io/badge/lifecycle-stable-brightgreen.svg)](https://
 
 **Rsagacmd** provides an R scripting interface to the open-source SAGA-GIS
 (<https://sourceforge.net/projects/saga-gis/>) software. The current version has
-been tested using SAGA-GIS 2.3.2, 5.0.0 - 9.5.1 on Windows (x64), OS X and
+been tested using SAGA-GIS versions 2.3.1 to 9.8.1 on Windows (x64), macOS and
 Linux.
 
 ## Contents
@@ -39,10 +39,9 @@ Linux.
 -   [Usage](#usage)
 -   [Passing geospatial and tabular data between R and
 SAGA-GIS](#passing-geospatial-and-tabular-data-between-r-and-saga-gis)
--   [Notes on handing multi-band raster datasets by **Rsagacmd** and
-SAGA-GIS](#notes-on-handing-multi-band-raster-datasets-by-**Rsagacmd**-and-saga-gis)
+-   [Notes on handling multi-band raster datasets by **Rsagacmd** and
+SAGA-GIS](#notes-on-handling-multi-band-raster-datasets-by-rsagacmd-and-saga-gis)
 -   [Combining SAGA-GIS tools with pipes](#combining-saga-gis-tools-with-pipes)
--   [Notes](#notes)
 
 ## Description
 
@@ -74,22 +73,13 @@ via **Rsagacmd**.
 install.packages("Rsagacmd")
 ```
 
-In your R session.
-
 #### Development version
 
-First install the `devtools` package:
-
-```{r, install-devtools, eval=FALSE}
-install.packages("devtools")
-```
-
-Then install **Rsagacmd** from github:
+Install **Rsagacmd** from GitHub:
 
 ```{r, install-from-github, eval=FALSE}
-library(devtools)
-
-install_github("stevenpawley/Rsagacmd")
+# install.packages("pak")
+pak::pak("stevenpawley/Rsagacmd")
 ```
 
 ## Usage
@@ -119,7 +109,7 @@ is the same as when using the SAGA-GIS command line tool directly except that
 **Rsagacmd** always uses lowercase arguments). Furthermore, because the
 arguments (called identifiers in SAGA-GIS) for many SAGA-GIS tools are not
 consistently named, the user can also take advantage of code autocompletion
-tools in RStudio, allowing for each tools' inputs, outputs and options to be
+tools in RStudio, allowing for each tool's inputs, outputs and options to be
 more easily recognized.
 
 ## Passing geospatial and tabular data between R and SAGA-GIS
@@ -145,7 +135,7 @@ backends can be specified when creating the link to SAGA-GIS using
 `saga_gis(raster_backend = "stars")` for example.
 
 -   Vector features that result from SAGA-GIS geoprocessing operations are
-output the format specified by the 'vector_format' arguments (default is ESRI
+output in the format specified by the `vector_format` argument (default is ESRI
 Shapefile for SAGA-GIS versions < 7.0 and GeoPackage for newer versions) and are
 loaded into the R environment as simple features (`sf`) objects. Different
 vector backends are also supported, including 'sf', 'SpatVector', and
@@ -156,7 +146,7 @@ SAGA-GIS using `saga_gis(vector_backend = "SpatVector")`.
 The results from tools that return multiple outputs are loaded into the R
 environment as a named list of the appropriate R object classes.
 
-## Notes on handing multi-band raster datasets by **Rsagacmd** and SAGA-GIS
+## Notes on handling multi-band raster datasets by **Rsagacmd** and SAGA-GIS
 
 SAGA-GIS does not handle multi-band rasters and native SAGA GIS Binary file
 format (.sgrd) supports only single band data. Therefore when passing raster
@@ -164,7 +154,7 @@ data to most SAGA-GIS tools using **Rsagacmd**, the data should represent single
 raster bands, specified as either the path to the single raster band.
 Subsetting of raster data is performed automatically by **Rsagacmd** in the case
 of when a single band from a `SpatRaster` or `stars` object is passed to
-a SAGA-GIS tool. This occurs in by either passing the filename of the raster to
+a SAGA-GIS tool. This occurs by either passing the filename of the raster to
 the SAGA-GIS command line, or by writing the data to a temporary file.
 
 ## Combining SAGA-GIS tools with pipes
@@ -173,8 +163,8 @@ For convenience, non-optional outputs from SAGA-GIS are automatically saved to
 tempfiles if outputs are not explicitly stated, and then loaded as the
 appropriate R object (e.g., `SpatRaster`, `sf` object, or a tibble).
 
-This means that **Rsagacmd** can be used with `%>%` to quickly chain together
-complex geoprocessing operations:
+This means that **Rsagacmd** can be used with the base pipe `|>` to quickly
+chain together complex geoprocessing operations:
 
 ```{r using-tempfiles}
 # Generate random terrain and save to file
@@ -190,7 +180,7 @@ plot(tri)
 This example will write the output terrain ruggedness index to a temporary file,
 and will automatically load the result into the R environment as a `SpatRaster`
 object. This was implemented for convenience, and so that the user can also
-create complex workflows that require very little code. It is also means that
+create complex workflows that require very little code. It also means that
 you can combine several processing steps with pipes:
 
 ```{r using-pipes}
@@ -202,9 +192,9 @@ prj_bnd <- st_polygon(list(matrix(
   nrow = 1
 )))
 
-prj_bnd <- 
-  st_bbox(c(xmin = 320000, xmax = 340000, ymin = 5890000, ymax = 5910000)) %>% 
-  st_set_crs(3402) %>% 
+prj_bnd <-
+  st_bbox(c(xmin = 320000, xmax = 340000, ymin = 5890000, ymax = 5910000)) |>
+  st_set_crs(3402) |>
   st_as_sfc()
 
 prj_bnd <- st_as_sf(data.frame(area = "my area"), prj_bnd)
@@ -212,9 +202,9 @@ prj_bnd <- st_as_sf(data.frame(area = "my area"), prj_bnd)
 dem <- read_srtm()
 
 # clip dem to shape, resample, and calculate land surface parameters
-lsps <- dem %>%
-  saga$shapes_grid$clip_grid_with_rectangle(shapes = prj_bnd) %>%
-  aggregate(fact = 2, fun = "mean") %>%
+lsps <- dem |>
+  saga$shapes_grid$clip_grid_with_rectangle(shapes = prj_bnd) |>
+  aggregate(fact = 2, fun = "mean") |>
   saga$ta_morphometry$slope_aspect_curvature()
 
 plot(lsps$slope)

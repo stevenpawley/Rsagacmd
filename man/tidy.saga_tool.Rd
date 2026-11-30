@@ -2,24 +2,23 @@
 % Please edit documentation in R/tidy.R
 \name{tidy.saga_tool}
 \alias{tidy.saga_tool}
-\title{Summarize the parameters that are available within a SAGA-GIS tool and
-return these as a tibble.}
+\title{Summarize the parameters of a SAGA-GIS tool as a tibble}
 \usage{
 \method{tidy}{saga_tool}(x, ...)
 }
 \arguments{
-\item{x}{a `saga_tool` object}
+\item{x}{A `saga_tool` object, i.e. one tool function within a `saga`
+object, e.g. `saga$ta_morphometry$slope_aspect_curvature`.}
 
-\item{...}{additional arguments. Currently unused.}
+\item{...}{Additional arguments. Currently unused.}
 }
 \value{
-a tibble that describes tools, identifiers used by the saga_cmd
-  command line tool, the equivalent argument name used by Rsagacmd, and other
-  options and descriptions.
+A tibble with one row per parameter, describing the parameter name,
+  the identifier used by the `saga_cmd` command line tool, the equivalent
+  argument name used by Rsagacmd, and other options and descriptions.
 }
 \description{
-Summarize the parameters that are available within a SAGA-GIS tool and
-return these as a tibble.
+Summarize the parameters of a SAGA-GIS tool as a tibble
 }
 \examples{
 \dontrun{
@@ -29,4 +28,8 @@ saga <- saga_gis()
 # tidy the tools parameters into a tibble
 tidy(saga$ta_morphometry$slope_aspect_curvature)
 }
+}
+\seealso{
+[print.saga_tool()] to print the same information to the console,
+  and [tidy.saga()] / [tidy.saga_library()] for the other `tidy` methods.
 }

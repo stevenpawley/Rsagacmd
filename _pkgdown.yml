@@ -1,1 +1,104 @@
+url: https://stevenpawley.github.io/Rsagacmd/
+title: Rsagacmd
 destination: docs
+
+template:
+  bootstrap: 5
+  bslib:
+    primary: "#2e7d32"
+    base_font: {google: "Inter"}
+    heading_font: {google: "Inter"}
+
+navbar:
+  structure:
+    left: [intro, reference, articles, news]
+    right: [search, github]
+
+reference:
+  - title: Core workflow
+    desc: Create the link to SAGA-GIS and run geoprocessing tools from R.
+    contents:
+      - saga_gis
+      - saga_execute
+      - tile_geoprocessor
+  - title: Finding and inspecting tools
+    desc: Locate a SAGA-GIS installation and explore the available libraries and tools.
+    contents:
+      - search_saga
+      - saga_version
+      - search_tools
+      - tidy.saga
+      - tidy.saga_library
+      - tidy.saga_tool
+      - print.saga_tool
+      - saga_docs
+      - extract_tool
+      - summarize_tool_params
+  - title: Data handling
+    desc: Pass data between R and SAGA-GIS, and use the bundled example data.
+    contents:
+      - read_srtm
+      - save_object
+      - show_raster_formats
+      - show_vector_formats
+      - convert_sagaext_r
+      - mrvbf_threshold
+  - title: Housekeeping
+    desc: Manage the documentation cache and temporary output files.
+    contents:
+      - saga_clear_cache
+      - saga_show_tmpfiles
+      - saga_remove_tmpfiles
+  - title: Package documentation
+    contents:
+      - Rsagacmd
+
+articles:
+  - title: Get started with Rsagacmd
+    contents:
+      - Rsagacmd
+
+news:
+  cran_dates: true
+
+# pkgdown builds a page for every topic in man/ and indexes all built pages;
+# exclude the @keywords internal helper pages from the on-site search so that
+# only the functions listed in the reference index are findable
+search:
+  exclude:
+    - reference/build_saga_libraries.html
+    - reference/check_output_format.html
+    - reference/crayon_style.html
+    - reference/create_alias.html
+    - reference/create_function.html
+    - reference/create_tool.html
+    - reference/create_tool_overrides.html
+    - reference/drop_parameters.html
+    - reference/newest_saga_cmd.html
+    - reference/parameter.html
+    - reference/parameters.html
+    - reference/parse_options.html
+    - reference/read_grid.html
+    - reference/read_grid_list.html
+    - reference/read_output.html
+    - reference/read_saga_cache.html
+    - reference/read_shapes.html
+    - reference/read_shapes_list.html
+    - reference/read_table.html
+    - reference/read_table_list.html
+    - reference/reexports.html
+    - reference/run_cmd.html
+    - reference/saga_cache_dir.html
+    - reference/saga_cache_key.html
+    - reference/saga_configure.html
+    - reference/saga_env.html
+    - reference/update_parameter_file.html
+    - reference/update_parameters_file.html
+    - reference/update_parameters_tempfiles.html
+    - reference/validate_parameter.html
+    - reference/write_saga_cache.html
+
+footer:
+  structure:
+    left: "Developed by Steven Pawley"
+    right: "Site built with [pkgdown](https://pkgdown.r-lib.org/)"

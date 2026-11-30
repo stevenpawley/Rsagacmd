@@ -2,7 +2,7 @@
 % Please edit documentation in R/tool-execute.R
 \name{saga_execute}
 \alias{saga_execute}
-\title{Function to execute SAGA-GIS commands through the command line tool}
+\title{Execute a SAGA-GIS tool through the command line interface}
 \usage{
 saga_execute(
   lib,
@@ -15,28 +15,61 @@ saga_execute(
 )
 }
 \arguments{
-\item{lib}{A character specifying the name of SAGA-GIS library to execute.}
+\item{lib}{A character specifying the name of the SAGA-GIS library to
+execute, e.g. `"ta_morphometry"`.}
 
-\item{tool}{A character specifying the name of SAGA-GIS tool to execute.}
+\item{tool}{A character specifying the name of the SAGA-GIS tool to
+execute, e.g. `"slope_aspect_curvature"`.}
 
-\item{senv}{A saga environment object.}
+\item{senv}{A saga environment object, as created by [saga_gis()].}
 
 \item{.intern}{A logical specifying whether to load the outputs from the
-SAGA-GIS geoprocessing operation as an R object.}
+SAGA-GIS geoprocessing operation as an R object. Overrides the `intern`
+setting of the `saga` object.}
 
 \item{.all_outputs}{A logical to specify whether to automatically output all
-results from the selected SAGA tool and load them results as R objects
-(default = TRUE). If .all_outputs = FALSE then the file paths to store the
-tool's results will have to be manually specified in the arguments.}
+results from the selected SAGA tool and load them as R objects
+(default = TRUE). If `.all_outputs = FALSE` then the file paths to store
+the tool's results will have to be manually specified in the arguments.
+Overrides the `all_outputs` setting of the `saga` object.}
 
-\item{.verbose}{Option to output all message during the execution of
-saga_cmd. Overrides the saga environment setting.}
+\item{.verbose}{Option to output all messages during the execution of
+`saga_cmd`. Overrides the saga environment setting.}
 
-\item{...}{Named arguments and values for SAGA tool.}
+\item{...}{Named arguments and values for the SAGA-GIS tool, using the
+lowercase argument names of the generated tool functions, e.g.
+`dem = my_dem, radius = 3`.}
 }
 \value{
-output of SAGA-GIS tool loaded as an R object.
+The output of the SAGA-GIS tool loaded as an R object (a
+  `SpatRaster`, `sf`/`SpatVector`, tibble, or a named list of these when
+  the tool returns multiple outputs). If `.intern = FALSE`, the file
+  paths of the outputs are returned instead.
 }
 \description{
-Intended to be used internally by each function
+Runs a single SAGA-GIS tool via the `saga_cmd` executable. This is the
+workhorse called by every dynamically generated tool function in a `saga`
+object (e.g. `saga$ta_morphometry$slope_aspect_curvature()`), and is
+exported so that advanced users can call a tool directly by library and
+tool name.
+}
+\examples{
+\dontrun{
+library(Rsagacmd)
+
+saga <- saga_gis()
+senv <- environment(saga[[1]][[1]])$senv
+
+# call a tool directly by library and tool name
+saga_execute(
+  lib = "ta_morphometry",
+  tool = "slope_aspect_curvature",
+  senv = senv,
+  dem = read_srtm()
+)
+}
+}
+\seealso{
+[saga_gis()] to create the `saga` object whose tool functions call
+  this function internally.
 }

@@ -1,3 +1,10 @@
+# Rsagacmd (development version)
+
+* Documentation, README and vignette examples now use the base R pipe (`|>`)
+  instead of `%>%`, so they no longer require the magrittr or dplyr packages.
+  `dplyr` was removed from `Suggests`, and the minimum R version is now
+  R (>= 4.1).
+
 # Rsagacmd 0.5.0
 
 * Added support for TIN (Triangulated Irregular Network) data. TIN parameters

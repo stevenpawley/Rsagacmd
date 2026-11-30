@@ -9,6 +9,10 @@
 #' to delete the cached files from your own computer.
 #'
 #' @return Nothing is returned.
+#'
+#' @seealso [saga_gis()] for the `use_cache` and `refresh` arguments that
+#'   control caching.
+#'
 #' @export
 #'
 #' @examples

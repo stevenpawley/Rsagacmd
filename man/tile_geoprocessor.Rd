@@ -7,27 +7,33 @@
 tile_geoprocessor(x, grid, nx, ny, overlap = 0, file_path = NULL)
 }
 \arguments{
-\item{x}{A `saga` object.}
+\item{x}{A `saga` object, as created by [saga_gis()].}
 
-\item{grid}{A path to a GDAL-supported raster to apply tiling, or a
-SpatRaster.}
+\item{grid}{A path to a GDAL-supported raster to apply tiling to, or a
+`SpatRaster`.}
 
 \item{nx}{An integer with the number of x-pixels per tile.}
 
 \item{ny}{An integer with the number of y-pixels per tile.}
 
-\item{overlap}{An integer with the number of overlapping pixels.}
+\item{overlap}{An integer with the number of overlapping pixels between
+tiles. Default = 0.}
 
-\item{file_path}{An optional file file path to store the raster tiles.}
+\item{file_path}{An optional file path to a directory used to store the
+raster tiles. If not supplied, a temporary directory is used and the
+tiles are registered as Rsagacmd temporary files (see
+[saga_show_tmpfiles()]).}
 }
 \value{
-A list of SpatRaster objects representing tiled data.
+A list of `SpatRaster` objects (or `stars` objects if
+  `raster_backend = "stars"` was used in [saga_gis()]) representing the
+  tiled data.
 }
 \description{
-Split a raster grid into tiles. The tiles are saved as Rsagacmd
-temporary files, and are loaded as a list of R objects for further
-processing. This is a function to make the the SAGA-GIS
-grid_tools / tiling tool more convenient to use.
+Splits a raster grid into tiles using the SAGA-GIS `grid_tools` / tiling
+tool, wrapped for convenience. The tiles are saved as Rsagacmd temporary
+files (unless `file_path` is given) and are loaded as a list of R objects
+for further processing.
 }
 \examples{
 \dontrun{
@@ -40,4 +46,7 @@ dem <- saga$grid_calculus$random_terrain(radius = 15, iterations = 500)
 # Return tiled version of DEM
 tiles <- tile_geoprocessor(x = saga, grid = dem, nx = 20, ny = 20)
 }
+}
+\seealso{
+[saga_gis()] to create the `saga` object.
 }

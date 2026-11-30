@@ -24,3 +24,7 @@ to delete the cached files from your own computer.
 saga_clear_cache()
 }
 }
+\seealso{
+[saga_gis()] for the `use_cache` and `refresh` arguments that
+  control caching.
+}

@@ -2,7 +2,7 @@
 % Please edit documentation in R/saga-gis.R
 \name{saga_env}
 \alias{saga_env}
-\title{Parses valid SAGA-GIS libraries and tools into a nested list of functions}
+\title{Create the SAGA-GIS environment used by `saga_gis()`}
 \usage{
 saga_env(
   saga_bin = NULL,
@@ -39,11 +39,12 @@ documentation. Default = FALSE.}
 }
 \value{
 A saga environment S3 object containing paths, settings and a nested
-  list of libraries tools and options.
+  list of libraries, tools and options.
 }
 \description{
-Establishes the link to SAGA GIS by generating a SAGA help file and parsing
-all libraries, tools and options from the help files into a nested list of
-library, module and options, that are contained within an saga environment
-object object. Intended to be used internally by \code{\link{saga_gis}}
+Establishes the link to SAGA-GIS by generating the SAGA-GIS help files and
+parsing all libraries, tools and options into a nested list of library,
+module and options, which is contained within a saga environment object.
+Intended to be used internally by [saga_gis()].
 }
+\keyword{internal}

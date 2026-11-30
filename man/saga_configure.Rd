@@ -40,5 +40,6 @@ A character that specifies the path to custom saga_cmd initiation
 \description{
 Creates and edits a saga_cmd configuration file in order to change saga_cmd
 settings related to file caching and number of available processor cores.
-Intended to be used internally by \code{\link{saga_gis}}
+Intended to be used internally by [saga_gis()].
 }
+\keyword{internal}
