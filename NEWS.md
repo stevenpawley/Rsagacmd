@@ -1,5 +1,7 @@
 # Rsagacmd (development version)
 
+* Added a "Get started with Rsagacmd" vignette, which is also published as an
+  article on the pkgdown site.
 * Documentation, README and vignette examples now use the base R pipe (`|>`)
   instead of `%>%`, so they no longer require the magrittr or dplyr packages.
   `dplyr` was removed from `Suggests`, and the minimum R version is now

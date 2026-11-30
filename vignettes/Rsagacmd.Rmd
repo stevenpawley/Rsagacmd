@@ -1,6 +1,8 @@
 ---
 title: "Get started with Rsagacmd"
-output: rmarkdown::html_vignette
+output:
+  rmarkdown::html_vignette:
+    mathjax: null
 vignette: >
   %\VignetteIndexEntry{Get started with Rsagacmd}
   %\VignetteEngine{knitr::rmarkdown}
